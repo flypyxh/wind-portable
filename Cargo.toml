@@ -2,7 +2,7 @@
 name = "wind_portable"
 version = "0.0.1-alpha"
 edition = "2021"
-description = "清风输入法便携启动器（绿色版）"
+description = "小鹤音形QF便携启动器（绿色版）"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/huanfeng/wind-portable"
 homepage = "https://windinput.com"

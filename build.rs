@@ -70,13 +70,13 @@ fn main() {
     res.set_icon_with_id(&ico, "1");
     res.set_manifest(manifest_xml);
     res.set_language(0x0804); // 简体中文：版本信息语言块
-    res.set("CompanyName", "清风输入法");
-    res.set("FileDescription", "清风输入法启动器");
+    res.set("CompanyName", "小鹤音形QF");
+    res.set("FileDescription", "小鹤音形QF便携启动器");
     res.set("FileVersion", &ver);
     res.set("InternalName", "wind_portable");
-    res.set("LegalCopyright", "Copyright © 清风输入法");
+    res.set("LegalCopyright", "Copyright © 小鹤音形QF");
     res.set("OriginalFilename", "wind_portable.exe");
-    res.set("ProductName", "清风输入法");
+    res.set("ProductName", "小鹤音形QF");
     res.set("ProductVersion", &ver);
     res.set_version_info(winresource::VersionInfo::FILEVERSION, ver_u64);
     res.set_version_info(winresource::VersionInfo::PRODUCTVERSION, ver_u64);
