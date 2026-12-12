@@ -147,7 +147,7 @@ mod tests {
     use std::io::Cursor;
 
     /// 端点名必须与主仓 `wind-rpc::server::ctrl_endpoint` 逐字一致。
-    /// dev 断言是重点：release 因后缀为空，写错位置也照样相等，测不出问题。
+    /// release 后缀 `_flypy`、dev `_dev` 都在断言里，后缀位置写错会立刻测出。
     #[test]
     fn ctrl_endpoint_matches_core() {
         let (release, dev) = (
@@ -156,12 +156,12 @@ mod tests {
         );
         #[cfg(windows)]
         {
-            assert_eq!(release, r"\\.\pipe\wind_input_ctrl");
+            assert_eq!(release, r"\\.\pipe\wind_input_ctrl_flypy");
             assert_eq!(dev, r"\\.\pipe\wind_input_ctrl_dev");
         }
         #[cfg(not(windows))]
         {
-            assert!(release.ends_with("/wind_input_ctrl.sock"));
+            assert!(release.ends_with("/wind_input_flypy_ctrl.sock"));
             assert!(dev.ends_with("/wind_input_dev_ctrl.sock"));
         }
     }

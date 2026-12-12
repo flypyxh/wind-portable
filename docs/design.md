@@ -28,8 +28,8 @@
 
 | 项 | release | dev |
 |---|---|---|
-| CLSID | `{99C2EE30-5C57-45A2-9C63-FB54B34FD90A}` | `{99C2DEB0-5C57-45A2-9C63-FB54B34FD90A}` |
-| ProfileStr | `0804:{99C2EE30...}{99C2EE31...}` | `0804:{99C2DEB0...}{99C2DEB1...}` |
+| CLSID | `{60CAEB8E-970E-4A32-B4A8-670A1EFD2BD6}` | `{99C2DEB0-5C57-45A2-9C63-FB54B34FD90A}` |
+| ProfileStr | `0804:{60CAEB8E...}{2542CA71...}` | `0804:{99C2DEB0...}{99C2DEB1...}` |
 | 服务 exe | `wind_input.exe` | `wind_input_dev.exe` |
 | TSF dll | `wind_tsf.dll` / `wind_tsf_x86.dll` | `wind_tsf_dev.dll` / `wind_tsf_dev_x86.dll` |
 | 自启键名 | `WindInput` | `WindInputDev` |

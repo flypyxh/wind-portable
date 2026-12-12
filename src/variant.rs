@@ -57,10 +57,11 @@ pub fn set_system_deploy_marker(dir: &Path, on: bool) -> std::io::Result<()> {
 /// 便携数据目录名（相对便携包根目录）。
 pub const PORTABLE_DATA_DIR: &str = "userdata";
 
-// 发布版 GUID 串（与 wind_tsf Globals / C# BuildVariant 对齐）。
-const CLSID_RELEASE: &str = "{99C2EE30-5C57-45A2-9C63-FB54B34FD90A}";
+// 发布版 GUID 串 —— 小鹤音形QF 独立版（与 wind_tsf Globals / core direct_switch 对齐）。
+// 与清风原版 EE3x 系列完全不同，可共存。
+const CLSID_RELEASE: &str = "{60CAEB8E-970E-4A32-B4A8-670A1EFD2BD6}";
 const PROFILE_RELEASE: &str =
-    "0804:{99C2EE30-5C57-45A2-9C63-FB54B34FD90A}{99C2EE31-5C57-45A2-9C63-FB54B34FD90A}";
+    "0804:{60CAEB8E-970E-4A32-B4A8-670A1EFD2BD6}{2542CA71-7C82-4DC4-A34A-6C2EC6415AD8}";
 // 开发版 GUID 串。
 const CLSID_DEV: &str = "{99C2DEB0-5C57-45A2-9C63-FB54B34FD90A}";
 const PROFILE_DEV: &str =
@@ -99,23 +100,27 @@ pub struct Variant {
 impl Variant {
     /// 由 debug 标志构造全部常量。
     pub fn new(is_dev: bool) -> Self {
-        let suffix = if is_dev { "_dev" } else { "" };
+        // 隔离后缀（管道/互斥量/控制通道）：release `_flypy`，与 core / wind-setting 一致；
+        // dev `_dev`。文件名后缀（exe/DLL）则只有 dev 带 `_dev`——release 独立版靠
+        // GUID/管道/目录隔离，磁盘文件名与清风原版相同，二者装在不同目录互不干扰。
+        let suffix = if is_dev { "_dev" } else { "_flypy" };
+        let file_suffix = if is_dev { "_dev" } else { "" };
         Variant {
             is_dev,
             display_name: if is_dev {
                 "清风输入法开发版"
             } else {
-                "清风输入法"
+                "小鹤音形QF"
             },
-            app_name: if is_dev { "WindInputDev" } else { "WindInput" },
+            app_name: if is_dev { "WindInputDev" } else { "flypyQF" },
             clsid: if is_dev { CLSID_DEV } else { CLSID_RELEASE },
             profile_str: if is_dev { PROFILE_DEV } else { PROFILE_RELEASE },
-            service_name: format!("wind_input{suffix}.exe"),
-            setting_name: format!("wind_setting{suffix}.exe"),
-            dll_name: format!("wind_tsf{suffix}.dll"),
-            dll_name_x86: format!("wind_tsf_x86{suffix}.dll"),
-            dll_name_arm64: format!("wind_tsf_arm64{suffix}.dll"),
-            dll_name_x64: format!("wind_tsf_x64{suffix}.dll"),
+            service_name: format!("wind_input{file_suffix}.exe"),
+            setting_name: format!("wind_setting{file_suffix}.exe"),
+            dll_name: format!("wind_tsf{file_suffix}.dll"),
+            dll_name_x86: format!("wind_tsf_x86{file_suffix}.dll"),
+            dll_name_arm64: format!("wind_tsf_arm64{file_suffix}.dll"),
+            dll_name_x64: format!("wind_tsf_x64{file_suffix}.dll"),
             pipe_suffix: suffix.to_string(),
             mutex_name: format!(r"Local\WindPortableLauncher{suffix}"),
         }
@@ -163,15 +168,16 @@ mod tests {
     fn release_names() {
         let v = Variant::new(false);
         assert!(!v.is_dev);
-        assert_eq!(v.pipe_suffix, "");
+        assert_eq!(v.pipe_suffix, "_flypy");
         assert_eq!(v.service_name, "wind_input.exe");
         assert_eq!(v.setting_name, "wind_setting.exe");
         assert_eq!(v.dll_name, "wind_tsf.dll");
         assert_eq!(v.dll_name_x86, "wind_tsf_x86.dll");
         assert_eq!(v.dll_name_arm64, "wind_tsf_arm64.dll");
         assert_eq!(v.dll_name_x64, "wind_tsf_x64.dll");
-        assert_eq!(v.app_name, "WindInput");
-        assert_eq!(v.mutex_name, r"Local\WindPortableLauncher");
+        assert_eq!(v.app_name, "flypyQF");
+        assert_eq!(v.display_name, "小鹤音形QF");
+        assert_eq!(v.mutex_name, r"Local\WindPortableLauncher_flypy");
         assert_eq!(v.clsid, CLSID_RELEASE);
     }
 
