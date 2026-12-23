@@ -34,15 +34,15 @@ fn x64_pack_plan_is_unchanged() {
         plan.copies,
         vec![(
             sys("/p/wind_tsf.dll"),
-            sys("/w/System32/IME/WindInput/wind_tsf.dll")
+            sys("/w/System32/IME/FlyPY/wind_tsf.dll")
         )]
     );
-    assert_eq!(plan.register, sys("/w/System32/IME/WindInput/wind_tsf.dll"));
+    assert_eq!(plan.register, sys("/w/System32/IME/FlyPY/wind_tsf.dll"));
     assert_eq!(
         plan.x86,
         Some((
             sys("/p/wind_tsf_x86.dll"),
-            sys("/w/SysWOW64/IME/WindInput/wind_tsf_x86.dll")
+            sys("/w/SysWOW64/IME/FlyPY/wind_tsf_x86.dll")
         ))
     );
 }
@@ -54,7 +54,7 @@ fn arm64_pack_copies_impls_before_forwarder() {
     let (c, v) = cfg("/p", false, true, true);
     let plan = plan_system_deploy(Path::new("/w"), &c, &v).unwrap();
     let dsts: Vec<_> = plan.copies.iter().map(|(_, d)| d.clone()).collect();
-    let dir = "/w/System32/IME/WindInput";
+    let dir = "/w/System32/IME/FlyPY";
     assert_eq!(
         dsts,
         vec![
@@ -67,7 +67,7 @@ fn arm64_pack_copies_impls_before_forwarder() {
     assert_eq!(plan.copies.last().unwrap().1, plan.register);
     assert_eq!(
         plan.x86.unwrap().1,
-        sys("/w/SysWOW64/IME/WindInput/wind_tsf_x86.dll")
+        sys("/w/SysWOW64/IME/FlyPY/wind_tsf_x86.dll")
     );
 }
 
@@ -102,8 +102,8 @@ fn impl_copies_to_remove_exclude_forwarder_and_x86() {
     assert_eq!(
         got,
         vec![
-            sys("/w/System32/IME/WindInput/wind_tsf_arm64.dll"),
-            sys("/w/System32/IME/WindInput/wind_tsf_x64.dll"),
+            sys("/w/System32/IME/FlyPY/wind_tsf_arm64.dll"),
+            sys("/w/System32/IME/FlyPY/wind_tsf_x64.dll"),
         ]
     );
 }
