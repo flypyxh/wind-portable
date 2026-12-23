@@ -57,7 +57,7 @@ pub fn set_system_deploy_marker(dir: &Path, on: bool) -> std::io::Result<()> {
 /// 便携数据目录名（相对便携包根目录）。
 pub const PORTABLE_DATA_DIR: &str = "userdata";
 
-// 发布版 GUID 串 —— 小鹤音形QF 独立版（与 wind_tsf Globals / core direct_switch 对齐）。
+// 发布版 GUID 串 —— 小鹤音形独立版（与 wind_tsf Globals / core direct_switch 对齐）。
 // 与清风原版 EE3x 系列完全不同，可共存。
 const CLSID_RELEASE: &str = "{60CAEB8E-970E-4A32-B4A8-670A1EFD2BD6}";
 const PROFILE_RELEASE: &str =
@@ -110,9 +110,9 @@ impl Variant {
             display_name: if is_dev {
                 "清风输入法开发版"
             } else {
-                "小鹤音形QF"
+                "小鹤音形"
             },
-            app_name: if is_dev { "WindInputDev" } else { "flypyQF" },
+            app_name: if is_dev { "WindInputDev" } else { "FlyPY" },
             clsid: if is_dev { CLSID_DEV } else { CLSID_RELEASE },
             profile_str: if is_dev { PROFILE_DEV } else { PROFILE_RELEASE },
             service_name: format!("wind_input{file_suffix}.exe"),
@@ -175,8 +175,8 @@ mod tests {
         assert_eq!(v.dll_name_x86, "wind_tsf_x86.dll");
         assert_eq!(v.dll_name_arm64, "wind_tsf_arm64.dll");
         assert_eq!(v.dll_name_x64, "wind_tsf_x64.dll");
-        assert_eq!(v.app_name, "flypyQF");
-        assert_eq!(v.display_name, "小鹤音形QF");
+        assert_eq!(v.app_name, "FlyPY");
+        assert_eq!(v.display_name, "小鹤音形");
         assert_eq!(v.mutex_name, r"Local\WindPortableLauncher_flypy");
         assert_eq!(v.clsid, CLSID_RELEASE);
     }
